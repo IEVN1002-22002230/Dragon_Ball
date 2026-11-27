@@ -1,0 +1,23 @@
+ICONOS PWA DRAGON BALL - IMAGEN ORIGINAL DEL USUARIO
+
+Contenido:
+- icons/icon-72x72.png
+- icons/icon-96x96.png
+- icons/icon-128x128.png
+- icons/icon-144x144.png
+- icons/icon-152x152.png
+- icons/icon-192x192.png
+- icons/icon-384x384.png
+- icons/icon-512x512.png
+- favicon.ico
+- icon-master-1024.png
+
+Instalación en GitHub:
+1. En el repositorio Dragon_Ball, abre public/icons/.
+2. Reemplaza los ocho PNG por los del ZIP, conservando exactamente sus nombres.
+3. En public/, reemplaza favicon.ico.
+4. Haz Commit changes en la rama master.
+5. Espera a que GitHub Actions termine correctamente.
+6. Recarga la web. Si la PWA ya está instalada, desinstálala y vuelve a instalarla para actualizar el icono.
+
+No es necesario modificar manifest.webmanifest: las rutas que contiene coinciden con estos nombres.
