@@ -1,0 +1,66 @@
+<div class="container mt-4">
+  <div class="card shadow-sm border-0 bg-danger text-white">
+    <div class="card-header bg-danger border-bottom border-light border-opacity-25 d-flex justify-content-between align-items-center py-3">
+      <h1 class="h4 mb-0">HEROES DRAGON BALL</h1>
+      <button (click)="showImage()" class="btn btn-light btn-sm fw-semibold">
+        {{ muestraImage ? 'Ocultar ' : 'Muestra ' }}Imagen
+      </button>
+    </div>
+
+    <div class="card-body bg-danger text-white">
+      <div class="row align-items-center g-2 mb-3">
+        <div class="col-md-2 fw-semibold">Filtrar por:</div>
+        <div class="col-md-5">
+          <input
+            [(ngModel)]="listFilter"
+            type="text"
+            class="form-control bg-white text-dark"
+            placeholder="Ingresa el nombre del héroe"
+          />
+        </div>
+        <div class="col-md-5 text-md-end">
+          <h3 class="h6 mb-0 text-light">Filtro: {{ listFilter }}</h3>
+        </div>
+      </div>
+
+      <p class="text-warning fw-semibold" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+      <ng-container *ngIf="heroes$ | async as heroes; else cargandoTpl">
+        <div class="table-responsive" *ngIf="heroes.length > 0">
+          <table class="table table-danger table-striped table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th *ngIf="muestraImage">Imagen</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Raza</th>
+                <th>Ki</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let heroe of heroes | heroesFilter : listFilter">
+                <td *ngIf="muestraImage">
+                  <img
+                    [src]="heroe.image"
+                    [alt]="heroe.name"
+                    [style.width.px]="imageWidth"
+                    [style.margin.px]="imageMargin"
+                    class="rounded"
+                  />
+                </td>
+                <td class="fw-semibold">{{ heroe.name }}</td>
+                <td>{{ heroe.description }}</td>
+                <td><span class="badge bg-dark text-white">{{ heroe.race }}</span></td>
+                <td class="fw-medium">{{ heroe.ki }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ng-container>
+
+      <ng-template #cargandoTpl>
+        <p class="text-light text-center my-3" *ngIf="!errorMsg">Cargando personajes...</p>
+      </ng-template>
+    </div>
+  </div>
+</div>
